@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Editar persona</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #1e1e1e;
+            color: white;
+            text-align: center;
+            padding: 50px;
+        }
+
+        input {
+            padding: 10px;
+            margin: 10px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #007acc;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        a {
+            color: #00d4ff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Editar persona</h1>
+
+    <form method="POST">
+        <input type="text" name="nombre" value="{{ persona[1] }}" required><br>
+        <input type="number" name="edad" value="{{ persona[2] }}"><br>
+        <input type="email" name="email" value="{{ persona[3] }}"><br>
+        <button type="submit">Guardar cambios</button>
+    </form>
+
+    <br>
+    <a href="/">Volver</a>
+
+</body>
+</html>

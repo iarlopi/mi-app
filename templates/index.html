@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Club de natación - Registro de miembros</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #1e1e1e;
+            color: white;
+            padding: 20px;
+        }
+
+        h1, h2 {
+            text-align: center;
+        }
+
+        form {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        button {
+            padding: 8px 15px;
+            background: #007acc;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 80%;
+            margin: auto;
+            border-collapse: collapse;
+            background: #2b2b2b;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #007acc;
+        }
+
+        tr:nth-child(even) {
+            background: #3a3a3a;
+        }
+
+        a {
+            color: #00d4ff;
+            text-decoration: none;
+            margin: 0 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Club de natación - Registro de miembros</h1>
+
+    <h2>Agregar persona</h2>
+
+    <form method="POST">
+        <input type="text" name="nombre" placeholder="Nombre" required>
+        <input type="number" name="edad" placeholder="Edad">
+        <input type="email" name="email" placeholder="Email">
+        <button type="submit">Agregar</button>
+    </form>
+
+    <h2>Lista de miembros</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Edad</th>
+            <th>Email</th>
+            <th>Acciones</th>
+        </tr>
+
+        {% for persona in personas %}
+        <tr>
+            <td>{{ persona[0] }}</td>
+            <td>{{ persona[1] }}</td>
+            <td>{{ persona[2] }}</td>
+            <td>{{ persona[3] }}</td>
+            <td>
+                <a href="/ver/{{ persona[0] }}">Ver</a> |
+                <a href="/editar/{{ persona[0] }}">Editar</a> |
+                <a href="/eliminar/{{ persona[0] }}">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>
